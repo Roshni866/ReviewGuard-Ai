@@ -1,0 +1,62 @@
+{
+  "tfidf_logreg": {
+    "decision": 0.5078226029872894,
+    "low": 0.23536409437656403,
+    "high": 0.7581586837768555,
+    "criteria": {
+      "decision": "max macro-F1 on validation",
+      "low": "validation recall >= 95% above this score",
+      "high": "validation specificity >= 95% below this score"
+    }
+  },
+  "tfidf_svm": {
+    "decision": 0.06406667984425954,
+    "low": -0.47787161460797156,
+    "high": 0.469732488638373,
+    "criteria": {
+      "decision": "max macro-F1 on validation",
+      "low": "validation recall >= 95% above this score",
+      "high": "validation specificity >= 95% below this score"
+    }
+  },
+  "random_forest": {
+    "decision": 0.4066140490152863,
+    "low": 0.18827296425206524,
+    "high": 0.7346663166737065,
+    "criteria": {
+      "decision": "max macro-F1 on validation",
+      "low": "validation recall >= 95% above this score",
+      "high": "validation specificity >= 95% below this score"
+    }
+  },
+  "xgboost": {
+    "decision": 0.4128815047144891,
+    "low": 0.17493565380573273,
+    "high": 0.7622222304344177,
+    "criteria": {
+      "decision": "max macro-F1 on validation",
+      "low": "validation recall >= 95% above this score",
+      "high": "validation specificity >= 95% below this score"
+    }
+  },
+  "bilstm": {
+    "decision": 0.44740074630501586,
+    "low": 0.16674961231999655,
+    "high": 0.7749541784617013,
+    "criteria": {
+      "decision": "max macro-F1 on validation",
+      "low": "validation recall >= 95% above this score",
+      "high": "validation specificity >= 95% below this score"
+    }
+  },
+  "fusion": {
+    "decision": 0.7597966905334403,
+    "low": 0.2977184373614787,
+    "high": 0.9510173539053906,
+    "criteria": {
+      "decision": "max macro-F1 on validation",
+      "low": "validation recall >= 95% above this score",
+      "high": "validation specificity >= 95% below this score"
+    }
+  }
+}

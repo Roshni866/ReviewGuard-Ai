@@ -1,0 +1,63 @@
+{
+  "scale_pos_weight": 0.25548058266485185,
+  "best_params": {
+    "max_depth": 5,
+    "eta": 0.05,
+    "min_child_weight": 5,
+    "rounds": 69,
+    "tuning_score": 0.8465428287598378
+  },
+  "search": [
+    {
+      "max_depth": 3,
+      "eta": 0.05,
+      "min_child_weight": 5,
+      "rounds": 94,
+      "tuning_score": 0.8427704291477089
+    },
+    {
+      "max_depth": 5,
+      "eta": 0.05,
+      "min_child_weight": 5,
+      "rounds": 69,
+      "tuning_score": 0.8465428287598378
+    },
+    {
+      "max_depth": 5,
+      "eta": 0.05,
+      "min_child_weight": 20,
+      "rounds": 69,
+      "tuning_score": 0.844899391545528
+    },
+    {
+      "max_depth": 7,
+      "eta": 0.03,
+      "min_child_weight": 10,
+      "rounds": 100,
+      "tuning_score": 0.8436324319896991
+    }
+  ],
+  "features": [
+    "review_rating",
+    "helpful_votes_log",
+    "photo_count",
+    "text_length_chars",
+    "text_word_count",
+    "title_length_chars",
+    "exclamation_ratio",
+    "uppercase_ratio",
+    "review_month",
+    "review_dayofweek",
+    "product_prior_reviews",
+    "product_prior_30d",
+    "product_days_since_prev",
+    "product_prior_rating_mean",
+    "product_rating_gap",
+    "reviewer_prior_reviews",
+    "reviewer_prior_30d",
+    "reviewer_days_since_prev",
+    "reviewer_prior_rating_mean",
+    "reviewer_prior_rating_std",
+    "reviewer_rating_gap"
+  ]
+}

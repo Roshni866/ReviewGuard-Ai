@@ -1,0 +1,120 @@
+{
+  "created_utc": "2026-11-26T10:15:03+00:00",
+  "ready": true,
+  "data": {
+    "source": "public_reviews_dataset_cleaned.csv_.zip",
+    "sha256": "d8021fa8adb8664324eee2645d14a740e182ec778ef2be423f804a5fa4c5e7a8",
+    "synthetic": false,
+    "rows": 381734,
+    "labelled_rows": 70784
+  },
+  "label_rules_version": "1.0",
+  "label_rule": "evidence_default",
+  "primary_split": "product_reviewer_disjoint",
+  "config": {
+    "seed": 42,
+    "n_split_folds": 20,
+    "test_folds": 3,
+    "val_folds": 3,
+    "oof_folds": 3,
+    "inner_folds": 8,
+    "history_mask_rate": 0.3,
+    "max_vocab": 30000,
+    "min_freq": 2,
+    "max_len": 160,
+    "embed_dim": 96,
+    "hidden_dim": 64,
+    "dropout": 0.4,
+    "batch_size": 128,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "max_epochs": 8,
+    "patience": 2,
+    "max_train_rows": null,
+    "tfidf_max_features": 60000,
+    "logreg_c": [
+      0.3,
+      1.0,
+      3.0
+    ],
+    "svm_c": [
+      0.03,
+      0.1,
+      0.3
+    ],
+    "rf_grid": [
+      [
+        10,
+        5
+      ],
+      [
+        18,
+        5
+      ],
+      [
+        null,
+        20
+      ]
+    ],
+    "rf_trees": 200,
+    "xgb_grid": [
+      [
+        3,
+        0.05,
+        5
+      ],
+      [
+        5,
+        0.05,
+        5
+      ],
+      [
+        5,
+        0.05,
+        20
+      ],
+      [
+        7,
+        0.03,
+        10
+      ]
+    ],
+    "xgb_rounds": 1500,
+    "xgb_early_stop": 60,
+    "bootstrap": 300,
+    "shap_sample": 3000,
+    "recall_floor_low": 0.95,
+    "specificity_floor_high": 0.95,
+    "n_jobs": 2
+  },
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "xgboost": "3.4.1"
+  },
+  "files": {
+    "bilstm/model.pt": "d488198f687c878a1f9c44c9474f8f7765abc0ea15bcb93bc080ee2474b073c7",
+    "bilstm/vocab.json": "793124a5fe3efe59357b45d9dc6892767b8a6d90a3f776863f7994031146b361",
+    "bilstm/config.json": "60a26c57ecfce423b5a39c522af5b77ab6b6999b958fa2da268a44ca8a47c9f4",
+    "xgboost/model.json": "90cf6ed2af3c011d0929ea543060834e2e8bc05c9ac023c82e3100c9de746f99",
+    "xgboost/config.json": "876e59ece4cf543177432820088a8bc37f55586428c1e7814806d27ee1726eb1",
+    "xgboost/history_store.csv.gz": "5706372db3a8725c33f0e7dbd80c1d0d6e6aadda5203eba7fa2f53150e429415",
+    "xgboost/product_titles.csv.gz": "104e9623d410af0edb45c80a5cc2003bdccddb02c6abc46c89674e96193a172b",
+    "fusion/fusion.json": "9b7e89b623c248b9a8806601105d00e326ec5ecd7c42721b8d49058393d61b2d",
+    "fusion/thresholds.json": "e567c51e07f9249be92e58b675e8812433b0404a8229840c7b936e3e3e2b6858"
+  },
+  "required_files": [
+    "bilstm/model.pt",
+    "bilstm/vocab.json",
+    "bilstm/config.json",
+    "xgboost/model.json",
+    "xgboost/config.json",
+    "xgboost/history_store.csv.gz",
+    "xgboost/product_titles.csv.gz",
+    "fusion/fusion.json",
+    "fusion/thresholds.json"
+  ]
+}

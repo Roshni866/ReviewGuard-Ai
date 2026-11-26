@@ -1,0 +1,29 @@
+{
+  "best_params": {
+    "max_depth": null,
+    "min_samples_leaf": 20
+  },
+  "search": [
+    {
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 5
+      },
+      "tuning_score": 0.8486842242915829
+    },
+    {
+      "params": {
+        "max_depth": 18,
+        "min_samples_leaf": 5
+      },
+      "tuning_score": 0.849366033014672
+    },
+    {
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 20
+      },
+      "tuning_score": 0.8512294940939329
+    }
+  ]
+}
