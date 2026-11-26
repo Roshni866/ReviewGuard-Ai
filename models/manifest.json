@@ -101,8 +101,8 @@
     "bilstm/config.json": "60a26c57ecfce423b5a39c522af5b77ab6b6999b958fa2da268a44ca8a47c9f4",
     "xgboost/model.json": "90cf6ed2af3c011d0929ea543060834e2e8bc05c9ac023c82e3100c9de746f99",
     "xgboost/config.json": "876e59ece4cf543177432820088a8bc37f55586428c1e7814806d27ee1726eb1",
-    "xgboost/history_store.csv.gz": "5706372db3a8725c33f0e7dbd80c1d0d6e6aadda5203eba7fa2f53150e429415",
-    "xgboost/product_titles.csv.gz": "104e9623d410af0edb45c80a5cc2003bdccddb02c6abc46c89674e96193a172b",
+    "xgboost/history_store.csv.gz": "a9e46554646002b7d35c86766637404b1ccf5d5461801f21cb56ad101eaee5bf",
+    "xgboost/product_titles.csv.gz": "09562fcdbc8032d49faae39b09bf0e57f12d33af761901724ecd2b3cf3541bd8",
     "fusion/fusion.json": "9b7e89b623c248b9a8806601105d00e326ec5ecd7c42721b8d49058393d61b2d",
     "fusion/thresholds.json": "e567c51e07f9249be92e58b675e8812433b0404a8229840c7b936e3e3e2b6858"
   },
@@ -116,5 +116,6 @@
     "xgboost/product_titles.csv.gz",
     "fusion/fusion.json",
     "fusion/thresholds.json"
-  ]
+  ],
+  "public_copy": "review history and product titles removed"
 }

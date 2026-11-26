@@ -15,7 +15,3 @@ data/processed/*
 *.zip
 *.parquet
 
-# model artifacts (host outside Git, see README > Deployment)
-models/**/*
-!models/**/
-!models/**/.gitkeep
