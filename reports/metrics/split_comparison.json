@@ -1,0 +1,451 @@
+[
+  {
+    "split": "product_reviewer_disjoint",
+    "description": "Primary. No product, reviewer or exact review text is shared between train, validation and test.",
+    "limitation": "Removing overlapping reviewers discards many validation/test rows (mostly from prolific, suspicious-labelled reviewers), shifting their class balance away from the training balance.",
+    "parts": {
+      "train": {
+        "rows": 49547,
+        "suspicious": 39464,
+        "non_suspicious": 10083,
+        "suspicious_share": 0.7964962560800856,
+        "products": 2075,
+        "reviewers": 27882,
+        "date_min": "2009-06-19",
+        "date_max": "2021-01-19"
+      },
+      "val": {
+        "rows": 3132,
+        "suspicious": 1868,
+        "non_suspicious": 1264,
+        "suspicious_share": 0.5964240102171137,
+        "products": 386,
+        "reviewers": 2783,
+        "date_min": "2014-12-01",
+        "date_max": "2021-01-02"
+      },
+      "test": {
+        "rows": 2557,
+        "suspicious": 1431,
+        "non_suspicious": 1126,
+        "suspicious_share": 0.5596402033633164,
+        "products": 351,
+        "reviewers": 2242,
+        "date_min": "2015-05-30",
+        "date_max": "2021-01-09"
+      }
+    },
+    "overlap": {
+      "train_vs_val": {
+        "review_id": 0,
+        "asin": 0,
+        "reviewer_id": 0,
+        "text_key": 0
+      },
+      "train_vs_test": {
+        "review_id": 0,
+        "asin": 0,
+        "reviewer_id": 0,
+        "text_key": 0
+      },
+      "val_vs_test": {
+        "review_id": 0,
+        "asin": 0,
+        "reviewer_id": 0,
+        "text_key": 0
+      }
+    },
+    "results": {
+      "tfidf_logreg": {
+        "precision": 0.7321178120617111,
+        "recall": 0.7295597484276729,
+        "f1": 0.7308365418270913,
+        "macro_f1": 0.695059387439908,
+        "balanced_accuracy": 0.6951528759900354,
+        "mcc": 0.3901242066427374,
+        "roc_auc": 0.7591084499157826,
+        "pr_auc": 0.7719654456259852,
+        "pr_auc_non_suspicious": 0.7098165668020153
+      },
+      "tfidf_svm": {
+        "precision": 0.75920245398773,
+        "recall": 0.6918238993710691,
+        "f1": 0.7239488117001828,
+        "macro_f1": 0.7032942881535802,
+        "balanced_accuracy": 0.7064803333445044,
+        "mcc": 0.4100939565743669,
+        "roc_auc": 0.7596241806335979,
+        "pr_auc": 0.7726228756640925,
+        "pr_auc_non_suspicious": 0.7094981036078687
+      },
+      "random_forest": {
+        "precision": 0.8526727509778357,
+        "recall": 0.9140461215932913,
+        "f1": 0.8822934232715008,
+        "macro_f1": 0.8599461532364949,
+        "balanced_accuracy": 0.8566678210097896,
+        "mcc": 0.7228237930081972,
+        "roc_auc": 0.9325038198827535,
+        "pr_auc": 0.9428418540563466,
+        "pr_auc_non_suspicious": 0.9162241187295371
+      },
+      "xgboost": {
+        "precision": 0.8657718120805369,
+        "recall": 0.9014675052410901,
+        "f1": 0.8832591578226635,
+        "macro_f1": 0.863882200890356,
+        "balanced_accuracy": 0.8619238059065131,
+        "mcc": 0.7287202097847627,
+        "roc_auc": 0.9347476519047282,
+        "pr_auc": 0.9476831790306198,
+        "pr_auc_non_suspicious": 0.9195998222052184
+      },
+      "bilstm": {
+        "precision": 0.711600777705768,
+        "recall": 0.7672955974842768,
+        "f1": 0.738399462004035,
+        "macro_f1": 0.687424030067438,
+        "balanced_accuracy": 0.6860456673034172,
+        "mcc": 0.3776040361401964,
+        "roc_auc": 0.7488276590542082,
+        "pr_auc": 0.7648231179712988,
+        "pr_auc_non_suspicious": 0.7058012429594722
+      },
+      "fusion": {
+        "precision": 0.8747433264887063,
+        "recall": 0.8930817610062893,
+        "f1": 0.8838174273858921,
+        "macro_f1": 0.8663011529368705,
+        "balanced_accuracy": 0.8652797792598055,
+        "mcc": 0.7328485863795684,
+        "roc_auc": 0.9308368491149415,
+        "pr_auc": 0.937186039898846,
+        "pr_auc_non_suspicious": 0.9147673595394828
+      }
+    }
+  },
+  {
+    "split": "product_grouped",
+    "description": "Whole products are held out; reviewers may recur across splits.",
+    "limitation": "Reviewer-level labels leak: a test reviewer's label may already have been seen in training.",
+    "parts": {
+      "train": {
+        "rows": 49547,
+        "suspicious": 39464,
+        "non_suspicious": 10083,
+        "suspicious_share": 0.7964962560800856,
+        "products": 2075,
+        "reviewers": 27882,
+        "date_min": "2009-06-19",
+        "date_max": "2021-01-19"
+      },
+      "val": {
+        "rows": 10617,
+        "suspicious": 8457,
+        "non_suspicious": 2160,
+        "suspicious_share": 0.7965526985024018,
+        "products": 444,
+        "reviewers": 8922,
+        "date_min": "2013-03-20",
+        "date_max": "2021-01-18"
+      },
+      "test": {
+        "rows": 10620,
+        "suspicious": 8457,
+        "non_suspicious": 2163,
+        "suspicious_share": 0.7963276836158192,
+        "products": 445,
+        "reviewers": 9012,
+        "date_min": "2012-03-03",
+        "date_max": "2021-01-14"
+      }
+    },
+    "overlap": {
+      "train_vs_val": {
+        "review_id": 0,
+        "asin": 0,
+        "reviewer_id": 6115,
+        "text_key": 36
+      },
+      "train_vs_test": {
+        "review_id": 0,
+        "asin": 0,
+        "reviewer_id": 6094,
+        "text_key": 47
+      },
+      "val_vs_test": {
+        "review_id": 0,
+        "asin": 0,
+        "reviewer_id": 2048,
+        "text_key": 22
+      }
+    },
+    "results": {
+      "tfidf_logreg": {
+        "precision": 0.8784136784611731,
+        "recall": 0.8747782901738205,
+        "f1": 0.8765922151786243,
+        "macro_f1": 0.6994747363441849,
+        "balanced_accuracy": 0.7006808695436832,
+        "mcc": 0.39897982199811666,
+        "roc_auc": 0.7932795484223554,
+        "pr_auc": 0.9247752121920348,
+        "pr_auc_non_suspicious": 0.5278159640802793
+      },
+      "xgboost": {
+        "precision": 0.9349470499243571,
+        "recall": 0.9499822632139057,
+        "f1": 0.9424046920821114,
+        "macro_f1": 0.8540185751580008,
+        "balanced_accuracy": 0.8457724538445858,
+        "mcc": 0.7086920034947618,
+        "roc_auc": 0.9458884522616412,
+        "pr_auc": 0.9845249736702033,
+        "pr_auc_non_suspicious": 0.8463043643437768
+      }
+    }
+  },
+  {
+    "split": "reviewer_grouped",
+    "description": "Whole reviewers are held out; products may recur across splits.",
+    "limitation": "Product-level labels leak through product-specific vocabulary and product history.",
+    "parts": {
+      "train": {
+        "rows": 49546,
+        "suspicious": 39464,
+        "non_suspicious": 10082,
+        "suspicious_share": 0.7965123319743269,
+        "products": 2824,
+        "reviewers": 23071,
+        "date_min": "2009-06-19",
+        "date_max": "2021-01-19"
+      },
+      "val": {
+        "rows": 10618,
+        "suspicious": 8457,
+        "non_suspicious": 2161,
+        "suspicious_share": 0.7964776794123187,
+        "products": 2035,
+        "reviewers": 4942,
+        "date_min": "2013-09-17",
+        "date_max": "2021-01-19"
+      },
+      "test": {
+        "rows": 10620,
+        "suspicious": 8457,
+        "non_suspicious": 2163,
+        "suspicious_share": 0.7963276836158192,
+        "products": 2043,
+        "reviewers": 4941,
+        "date_min": "2011-06-01",
+        "date_max": "2021-01-18"
+      }
+    },
+    "overlap": {
+      "train_vs_val": {
+        "review_id": 0,
+        "asin": 1954,
+        "reviewer_id": 0,
+        "text_key": 27
+      },
+      "train_vs_test": {
+        "review_id": 0,
+        "asin": 1961,
+        "reviewer_id": 0,
+        "text_key": 29
+      },
+      "val_vs_test": {
+        "review_id": 0,
+        "asin": 1623,
+        "reviewer_id": 0,
+        "text_key": 14
+      }
+    },
+    "results": {
+      "tfidf_logreg": {
+        "precision": 0.8847094445091417,
+        "recall": 0.8983090930590044,
+        "f1": 0.8914574043651725,
+        "macro_f1": 0.7252806564247216,
+        "balanced_accuracy": 0.7203057254476715,
+        "mcc": 0.451027252303167,
+        "roc_auc": 0.8331365039348658,
+        "pr_auc": 0.9445740828927742,
+        "pr_auc_non_suspicious": 0.5800887877276939
+      },
+      "xgboost": {
+        "precision": 0.954040826071386,
+        "recall": 0.9450159631074849,
+        "f1": 0.9495069502197933,
+        "macro_f1": 0.8782941015284168,
+        "balanced_accuracy": 0.8835112177996971,
+        "mcc": 0.7568077972293562,
+        "roc_auc": 0.9695040987036703,
+        "pr_auc": 0.9921844268642582,
+        "pr_auc_non_suspicious": 0.8912477060925433
+      }
+    }
+  },
+  {
+    "split": "random_stratified",
+    "description": "Rows are shuffled with class stratification.",
+    "limitation": "Optimistic: the same reviewers, products and near-identical texts appear on both sides.",
+    "parts": {
+      "train": {
+        "rows": 49548,
+        "suspicious": 39464,
+        "non_suspicious": 10084,
+        "suspicious_share": 0.7964801808347461,
+        "products": 2834,
+        "reviewers": 27825,
+        "date_min": "2009-06-19",
+        "date_max": "2021-01-19"
+      },
+      "val": {
+        "rows": 10618,
+        "suspicious": 8457,
+        "non_suspicious": 2161,
+        "suspicious_share": 0.7964776794123187,
+        "products": 2032,
+        "reviewers": 8947,
+        "date_min": "2013-01-15",
+        "date_max": "2021-01-12"
+      },
+      "test": {
+        "rows": 10618,
+        "suspicious": 8457,
+        "non_suspicious": 2161,
+        "suspicious_share": 0.7964776794123187,
+        "products": 2020,
+        "reviewers": 8969,
+        "date_min": "2010-11-13",
+        "date_max": "2021-01-11"
+      }
+    },
+    "overlap": {
+      "train_vs_val": {
+        "review_id": 0,
+        "asin": 1953,
+        "reviewer_id": 6022,
+        "text_key": 31
+      },
+      "train_vs_test": {
+        "review_id": 0,
+        "asin": 1952,
+        "reviewer_id": 6057,
+        "text_key": 48
+      },
+      "val_vs_test": {
+        "review_id": 0,
+        "asin": 1613,
+        "reviewer_id": 2097,
+        "text_key": 19
+      }
+    },
+    "results": {
+      "tfidf_logreg": {
+        "precision": 0.9036862355715527,
+        "recall": 0.8609435970202199,
+        "f1": 0.8817972629284244,
+        "macro_f1": 0.7342065518369356,
+        "balanced_accuracy": 0.7509252922630021,
+        "mcc": 0.4723006160003757,
+        "roc_auc": 0.8368262189478339,
+        "pr_auc": 0.9446482546734836,
+        "pr_auc_non_suspicious": 0.5858641118080731
+      },
+      "xgboost": {
+        "precision": 0.9529960531036957,
+        "recall": 0.9421780773323873,
+        "f1": 0.9475561897966465,
+        "macro_f1": 0.8739591723089163,
+        "balanced_accuracy": 0.8801589137240373,
+        "mcc": 0.7482312302346767,
+        "roc_auc": 0.963883876279255,
+        "pr_auc": 0.9905343152907394,
+        "pr_auc_non_suspicious": 0.8786342566193144
+      }
+    }
+  },
+  {
+    "split": "temporal",
+    "description": "Train on the earliest reviews, validate on later ones, test on the latest.",
+    "limitation": "Products and reviewers recur; labels cluster in 2019-2020 and class balance drifts sharply. Labels were assigned retrospectively, so this does not simulate live deployment exactly.",
+    "parts": {
+      "train": {
+        "rows": 49079,
+        "suspicious": 37473,
+        "non_suspicious": 11606,
+        "suspicious_share": 0.7635241141832556,
+        "products": 2827,
+        "reviewers": 25602,
+        "date_min": "2009-06-19",
+        "date_max": "2020-05-26"
+      },
+      "val": {
+        "rows": 10936,
+        "suspicious": 9932,
+        "non_suspicious": 1004,
+        "suspicious_share": 0.9081931236283833,
+        "products": 1429,
+        "reviewers": 7701,
+        "date_min": "2020-05-27",
+        "date_max": "2020-06-24"
+      },
+      "test": {
+        "rows": 10769,
+        "suspicious": 8973,
+        "non_suspicious": 1796,
+        "suspicious_share": 0.8332249976785217,
+        "products": 1580,
+        "reviewers": 7595,
+        "date_min": "2020-06-25",
+        "date_max": "2021-01-19"
+      }
+    },
+    "overlap": {
+      "train_vs_val": {
+        "review_id": 0,
+        "asin": 1357,
+        "reviewer_id": 3668,
+        "text_key": 19
+      },
+      "train_vs_test": {
+        "review_id": 0,
+        "asin": 1476,
+        "reviewer_id": 2955,
+        "text_key": 27
+      },
+      "val_vs_test": {
+        "review_id": 0,
+        "asin": 1057,
+        "reviewer_id": 2127,
+        "text_key": 11
+      }
+    },
+    "results": {
+      "tfidf_logreg": {
+        "precision": 0.8974023139052608,
+        "recall": 0.9163044689624429,
+        "f1": 0.9067548938516681,
+        "macro_f1": 0.7049202033172534,
+        "balanced_accuracy": 0.6964595841471457,
+        "mcc": 0.41107601143555433,
+        "roc_auc": 0.8279398638876292,
+        "pr_auc": 0.9541315046413233,
+        "pr_auc_non_suspicious": 0.5080944308871238
+      },
+      "xgboost": {
+        "precision": 0.9809178743961353,
+        "recall": 0.9051599242170957,
+        "f1": 0.9415174172607662,
+        "macro_f1": 0.8530224192488195,
+        "balanced_accuracy": 0.9085933251375011,
+        "mcc": 0.7226294330870026,
+        "roc_auc": 0.9688712884508512,
+        "pr_auc": 0.9935671053889702,
+        "pr_auc_non_suspicious": 0.8699152301889331
+      }
+    }
+  }
+]

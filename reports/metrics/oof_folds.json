@@ -1,0 +1,29 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "fit_rows": 20973,
+      "predict_rows": 16516,
+      "shared_reviewers": 0,
+      "shared_products": 0,
+      "bilstm_best_epoch": 2
+    },
+    {
+      "fold": 1,
+      "fit_rows": 20904,
+      "predict_rows": 16516,
+      "shared_reviewers": 0,
+      "shared_products": 0,
+      "bilstm_best_epoch": 1
+    },
+    {
+      "fold": 2,
+      "fit_rows": 20904,
+      "predict_rows": 16515,
+      "shared_reviewers": 0,
+      "shared_products": 0,
+      "bilstm_best_epoch": 1
+    }
+  ],
+  "oof_rows": 49547
+}

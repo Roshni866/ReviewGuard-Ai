@@ -1,0 +1,86 @@
+[
+  {
+    "check": "No target-source or identifier column is a model feature",
+    "passed": true,
+    "detail": "offending: []"
+  },
+  {
+    "check": "Primary split shares no review, product, reviewer or text",
+    "passed": true,
+    "detail": {
+      "train_vs_val": {
+        "review_id": 0,
+        "asin": 0,
+        "reviewer_id": 0,
+        "text_key": 0
+      },
+      "train_vs_test": {
+        "review_id": 0,
+        "asin": 0,
+        "reviewer_id": 0,
+        "text_key": 0
+      },
+      "val_vs_test": {
+        "review_id": 0,
+        "asin": 0,
+        "reviewer_id": 0,
+        "text_key": 0
+      }
+    }
+  },
+  {
+    "check": "Fusion training predictions come from models that never saw the row, product or reviewer",
+    "passed": true,
+    "detail": {
+      "folds": [
+        {
+          "fold": 0,
+          "fit_rows": 20973,
+          "predict_rows": 16516,
+          "shared_reviewers": 0,
+          "shared_products": 0,
+          "bilstm_best_epoch": 2
+        },
+        {
+          "fold": 1,
+          "fit_rows": 20904,
+          "predict_rows": 16516,
+          "shared_reviewers": 0,
+          "shared_products": 0,
+          "bilstm_best_epoch": 1
+        },
+        {
+          "fold": 2,
+          "fit_rows": 20904,
+          "predict_rows": 16515,
+          "shared_reviewers": 0,
+          "shared_products": 0,
+          "bilstm_best_epoch": 1
+        }
+      ],
+      "oof_rows": 49547
+    }
+  },
+  {
+    "check": "History features unchanged after removing all future reviews",
+    "passed": true,
+    "detail": "2000 reviews dated up to 2020-03-21"
+  },
+  {
+    "check": "XGBoost trained on permuted labels is near chance on test (ROC-AUC 0.40-0.60)",
+    "passed": true,
+    "detail": "ROC-AUC 0.485"
+  },
+  {
+    "check": "No single behavioural feature nearly reproduces the label (AUC < 0.95)",
+    "passed": true,
+    "detail": {
+      "product_prior_rating_mean": 0.9004931683275631,
+      "product_prior_30d": 0.7442531089687495,
+      "reviewer_days_since_prev": 0.7262785870927319,
+      "product_rating_gap": 0.724301690225257,
+      "product_days_since_prev": 0.6777717207653513,
+      "text_word_count": 0.6488196531260977
+    }
+  }
+]

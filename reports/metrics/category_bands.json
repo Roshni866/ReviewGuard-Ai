@@ -1,0 +1,30 @@
+{
+  "validation": {
+    "Lower Suspicion": {
+      "n": 842,
+      "suspicious_share": 0.11163895486935867
+    },
+    "Moderate Suspicion": {
+      "n": 947,
+      "suspicious_share": 0.5227032734952481
+    },
+    "Higher Suspicion": {
+      "n": 1343,
+      "suspicious_share": 0.9523454951600894
+    }
+  },
+  "test": {
+    "Lower Suspicion": {
+      "n": 691,
+      "suspicious_share": 0.059334298118668596
+    },
+    "Moderate Suspicion": {
+      "n": 635,
+      "suspicious_share": 0.3984251968503937
+    },
+    "Higher Suspicion": {
+      "n": 1231,
+      "suspicious_share": 0.9236393176279447
+    }
+  }
+}

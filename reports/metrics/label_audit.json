@@ -1,0 +1,57 @@
+{
+  "primary_rule": "evidence_default",
+  "total_records": 381734,
+  "primary": {
+    "suspicious": 56378,
+    "non_suspicious": 14406,
+    "ambiguous": 310950,
+    "retained": 70784,
+    "suspicious_share_of_retained": 0.7964794303797469
+  },
+  "variants": {
+    "evidence_default": {
+      "suspicious": 56378,
+      "non_suspicious": 14406,
+      "ambiguous": 310950,
+      "retained": 70784,
+      "suspicious_share_of_retained": 0.7964794303797469
+    },
+    "strict_campaign_5star": {
+      "suspicious": 36092,
+      "non_suspicious": 14406,
+      "ambiguous": 331236,
+      "retained": 50498,
+      "suspicious_share_of_retained": 0.7147213751039645
+    }
+  },
+  "evidence_prevalence": {
+    "product_flagged": 160553,
+    "product_not_flagged": 221181,
+    "reviewer_fake": 57762,
+    "reviewer_honest": 22688,
+    "removed_by_amazon": 38945,
+    "five_star": 67251,
+    "on_or_after_campaign_start": 93015
+  },
+  "ambiguous_reasons": {
+    "contradictory reviewer evidence (fake and honest)": 169,
+    "product flag missing": 0,
+    "flagged product, no reviewer evidence": 96515,
+    "flagged product, reviewer looks honest": 7528,
+    "unflagged product, no reviewer evidence": 204938,
+    "unflagged product, reviewer flagged fake": 1215,
+    "negative candidate disqualified: removed by Amazon": 585,
+    "other": 0
+  },
+  "unique": {
+    "suspicious": {
+      "products": 1416,
+      "reviewers": 22756
+    },
+    "non_suspicious": {
+      "products": 1548,
+      "reviewers": 10198
+    }
+  },
+  "empty_text_among_retained": 0
+}

@@ -1,0 +1,26 @@
+{
+  "tfidf_logreg": {
+    "status": "trained",
+    "seconds": 8.4
+  },
+  "tfidf_svm": {
+    "status": "trained",
+    "seconds": 9.7
+  },
+  "random_forest": {
+    "status": "trained",
+    "seconds": 12.9
+  },
+  "xgboost": {
+    "status": "trained",
+    "seconds": 3.3
+  },
+  "bilstm": {
+    "status": "trained",
+    "seconds": 242.9
+  },
+  "fusion": {
+    "status": "trained",
+    "seconds": 309.5
+  }
+}

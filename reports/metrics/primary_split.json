@@ -1,0 +1,55 @@
+{
+  "name": "product_reviewer_disjoint",
+  "parts": {
+    "train": {
+      "rows": 49547,
+      "suspicious": 39464,
+      "non_suspicious": 10083,
+      "suspicious_share": 0.7964962560800856,
+      "products": 2075,
+      "reviewers": 27882,
+      "date_min": "2009-06-19",
+      "date_max": "2021-01-19"
+    },
+    "val": {
+      "rows": 3132,
+      "suspicious": 1868,
+      "non_suspicious": 1264,
+      "suspicious_share": 0.5964240102171137,
+      "products": 386,
+      "reviewers": 2783,
+      "date_min": "2014-12-01",
+      "date_max": "2021-01-02"
+    },
+    "test": {
+      "rows": 2557,
+      "suspicious": 1431,
+      "non_suspicious": 1126,
+      "suspicious_share": 0.5596402033633164,
+      "products": 351,
+      "reviewers": 2242,
+      "date_min": "2015-05-30",
+      "date_max": "2021-01-09"
+    }
+  },
+  "overlap": {
+    "train_vs_val": {
+      "review_id": 0,
+      "asin": 0,
+      "reviewer_id": 0,
+      "text_key": 0
+    },
+    "train_vs_test": {
+      "review_id": 0,
+      "asin": 0,
+      "reviewer_id": 0,
+      "text_key": 0
+    },
+    "val_vs_test": {
+      "review_id": 0,
+      "asin": 0,
+      "reviewer_id": 0,
+      "text_key": 0
+    }
+  }
+}

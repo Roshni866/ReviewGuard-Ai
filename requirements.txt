@@ -1,0 +1,17 @@
+# CPU build of PyTorch (avoids multi-gigabyte CUDA wheels on Linux hosts). --find-links adds
+# only PyTorch wheels, so every other package still resolves from PyPI (works with pip and uv).
+--find-links https://download.pytorch.org/whl/cpu/torch/
+torch==2.15.0+cpu ; sys_platform != "darwin"
+torch>=2.4,<3 ; sys_platform == "darwin"
+numpy>=1.26,<3
+pandas>=2.2,<4
+pyarrow>=15,<27
+scikit-learn>=1.5,<2
+xgboost>=2.1,<4
+nltk>=3.9,<4
+plotly>=5.24,<8
+matplotlib>=3.9,<4
+seaborn>=0.13,<0.14
+shap>=0.46,<1
+streamlit>=1.50,<2
+joblib>=1.4,<2

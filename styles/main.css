@@ -1,0 +1,50 @@
+/* Inter is self-hosted from static/ (see .streamlit/config.toml). */
+:root{--bg:#F5F7FA;--side:#101C2C;--primary:#239B8E;--secondary:#7565C8;--text:#172536;--muted:#748094;
+--card:#FFF;--border:#E5EAF0;--susp:#D97757;--low:#269B8F;--neutral:#64748B}
+html,body,.stApp,.stMarkdown,button,input,textarea,select,[data-testid="stWidgetLabel"]{font-family:'Inter',-apple-system,'Segoe UI',sans-serif}
+.stApp{background:var(--bg);color:var(--text)}
+.block-container{max-width:1240px;padding-top:2.2rem;padding-bottom:3rem}
+h1{font-size:1.65rem!important;font-weight:700!important;letter-spacing:-.02em;padding-bottom:.2rem!important}
+h2{font-size:1.15rem!important;font-weight:600!important}
+h3{font-size:1rem!important;font-weight:600!important}
+section[data-testid="stSidebar"]{background:var(--side)}
+section[data-testid="stSidebar"] *{color:#C9D3E0}
+section[data-testid="stSidebar"] a{border-radius:8px;padding:.45rem .6rem}
+section[data-testid="stSidebar"] a:hover{background:rgba(255,255,255,.07)}
+section[data-testid="stSidebar"] a[aria-current="page"]{background:rgba(35,155,142,.22);box-shadow:inset 3px 0 0 var(--primary)}
+section[data-testid="stSidebar"] a[aria-current="page"] *{color:#FFF;font-weight:600}
+header[data-testid="stHeader"]{background:transparent}
+.rg-brand{font-size:1.15rem;font-weight:700;color:#FFF!important;margin-bottom:0}
+.rg-brand span{color:var(--primary)!important}
+.rg-sub{font-size:.76rem;color:#8795A9!important;margin-bottom:1.1rem}
+.rg-status{border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:.7rem .8rem;margin-top:1.2rem;font-size:.78rem;line-height:1.5}
+.rg-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.rg-lead{color:var(--muted);margin:-.2rem 0 1.2rem;font-size:.93rem;max-width:760px}
+.rg-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.15rem;box-shadow:0 1px 2px rgba(16,28,44,.04);height:100%}
+.rg-metric-label{font-size:.75rem;color:var(--muted);font-weight:500}
+.rg-metric-value{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.rg-metric-note{font-size:.74rem;color:var(--muted)}
+.rg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-bottom:1rem}
+div[data-testid="stVerticalBlockBorderWrapper"]:has(> div [data-testid="stPlotlyChart"]),
+[data-testid="stForm"]{background:var(--card);border-radius:12px}
+[data-testid="stForm"]{border:1px solid var(--border);padding:1.2rem}
+.stButton>button,.stDownloadButton>button,[data-testid="stFormSubmitButton"]>button{background:var(--primary);color:#FFF;border:1px solid var(--primary);border-radius:8px;font-weight:600}
+.stButton>button:hover,.stDownloadButton>button:hover,[data-testid="stFormSubmitButton"]>button:hover{background:#1D8277;border-color:#1D8277;color:#FFF}
+.stButton>button *,.stDownloadButton>button *,[data-testid="stFormSubmitButton"]>button *{color:#FFF}
+.rg-chip{display:inline-block;border-radius:999px;padding:.2rem .7rem;font-size:.78rem;font-weight:600;border:1px solid currentColor}
+.rg-score{font-size:3rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.rg-bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin:.35rem 0 .15rem}
+.rg-bar>div{height:100%;border-radius:99px}
+.rg-scale{position:relative;height:10px;border-radius:99px;margin:.8rem 0 .3rem}
+.rg-marker{position:absolute;top:-4px;width:4px;height:18px;background:var(--text);border-radius:2px;margin-left:-2px}
+.rg-text{line-height:2;font-size:.93rem}
+.rg-tok{border-radius:4px;padding:.08rem .12rem}
+.rg-row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--border);padding:.45rem 0;font-size:.86rem}
+.rg-row:last-child{border-bottom:0}
+.rg-flow{display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.rg-node{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.55rem 1rem;text-align:center;font-weight:600;font-size:.86rem;min-width:220px}
+.rg-node small{display:block;color:var(--muted);font-weight:400}
+.rg-split{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.rg-arrow{color:var(--muted);line-height:1}
+@media (max-width:700px){.rg-score{font-size:2.3rem}.rg-node{min-width:160px}}
+[class*="st-key-card-"]{background:var(--card);border-radius:12px;box-shadow:0 1px 2px rgba(16,28,44,.04)}

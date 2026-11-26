@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "primary_rule": "evidence_default",
+  "definitions": {
+    "reviewer_fake": "reviewer_classified_fake is true OR reviewer_labeled_fake == 1",
+    "reviewer_honest": "reviewer_classified_honest is true OR reviewer_labeled_honest == 1",
+    "product_flagged": "fake_review_product is true",
+    "product_not_flagged": "fake_review_product is explicitly false (missing is NOT false)"
+  },
+  "states": {"1": "Likely suspicious", "0": "Likely non-suspicious", "-1": "Ambiguous / insufficient evidence"},
+  "rules": {
+    "evidence_default": {
+      "description": "Two independent affirmative signals (product level and reviewer level) that agree, with no contradicting reviewer signal.",
+      "positive_requires": ["product_flagged", "reviewer_fake"],
+      "positive_excludes": ["reviewer_honest"],
+      "negative_requires": ["product_not_flagged", "reviewer_honest"],
+      "negative_excludes": ["reviewer_fake", "removed_by_amazon"],
+      "target_source_columns": ["fake_review_product", "reviewer_classified_fake", "reviewer_classified_honest", "reviewer_labeled_fake", "reviewer_labeled_honest", "review_is_removed_by_amazon"]
+    },
+    "strict_campaign_5star": {
+      "description": "Sensitivity variant following the dataset page's stricter example: default rule plus a 5-star rating and a review dated on/after a known campaign start. Reported in the audit only. Using it for training removes rating and date features.",
+      "positive_requires": ["product_flagged", "reviewer_fake", "five_star", "on_or_after_campaign_start"],
+      "positive_excludes": ["reviewer_honest"],
+      "negative_requires": ["product_not_flagged", "reviewer_honest"],
+      "negative_excludes": ["reviewer_fake", "removed_by_amazon"],
+      "target_source_columns": ["fake_review_product", "reviewer_classified_fake", "reviewer_classified_honest", "reviewer_labeled_fake", "reviewer_labeled_honest", "review_is_removed_by_amazon", "review_rating", "review_date", "fake_review_campaign_start_date"]
+    }
+  },
+  "exclusions": [
+    "Any record satisfying neither the positive nor the negative rule is ambiguous and excluded from supervised training and evaluation.",
+    "Records with contradictory reviewer evidence (both fake and honest) are ambiguous.",
+    "Records with both an empty title and empty text are excluded from supervised experiments.",
+    "Amazon removal alone never makes a review positive; it only disqualifies a negative."
+  ]
+}

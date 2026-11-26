@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+
+# data: never commit the raw archive or derived record-level files
+data/raw/*
+data/interim/*
+data/processed/*
+!data/*/.gitkeep
+*.zip
+*.parquet
+
+# model artifacts (host outside Git, see README > Deployment)
+models/**/*
+!models/**/
+!models/**/.gitkeep
